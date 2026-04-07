@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedant Rane — DevOps Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F5F0;
+      --ink: #1A1916;
+      --muted: #6B6860;
+      --accent: #2C5F8A;
+      --accent-light: #E6EFF6;
+      --border: rgba(26,25,22,0.12);
+      --tag-bg: #EEF0F2;
+      --tag-text: #3A3A3A;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    section { padding: 4rem 2.5rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 5rem 2.5rem 4rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover { background: #333; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 0.5px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: rgba(0,0,0,0.04); }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: white;
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg { width: 18px; height: 18px; }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .skills-section { border-bottom: 0.5px solid var(--border); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--border);
+    }
+
+    .skill-block {
+      background: white;
+      padding: 1.5rem;
+    }
+
+    .skill-block-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-weight: 400;
+    }
+
+    .projects-section { border-bottom: 0.5px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: white;
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--accent); }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .project-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .pipeline-visual {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 0.5rem;
+    }
+
+    .pipe-step {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .pipe-arrow {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .timeline-section { border-bottom: 0.5px solid var(--border); }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1px 1fr;
+      gap: 0 1.5rem;
+      padding-bottom: 2rem;
+    }
+
+    .timeline-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 3px;
+      text-align: right;
+    }
+
+    .timeline-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timeline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .timeline-bar {
+      width: 0.5px;
+      flex: 1;
+      background: var(--border);
+      margin-top: 6px;
+    }
+
+    .timeline-role {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .timeline-company {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-lead {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .contact-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 0.5px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      background: white;
+      transition: background 0.15s;
+    }
+
+    .contact-link:last-child { border-bottom: none; }
+    .contact-link:hover { background: var(--accent-light); }
+
+    .contact-link-arrow { font-size: 14px; color: var(--muted); }
+
+    footer {
+      padding: 1.5rem 2.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 1rem 1.25rem; }
+      section { padding: 3rem 1.25rem; }
+      .hero { padding: 3rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Vedant Rane</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">DevOps Engineer · 3.5 yrs exp</div>
+    <h1>Automating infrastructure, one pipeline at a time.</h1>
+    <p class="hero-desc">I build reliable CI/CD systems, provision cloud infrastructure with Terraform, and keep deployments fast, repeatable, and auditable.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#" class="btn btn-secondary">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2C5F8A" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Pipelines built & maintained</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2C5F8A" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">AWS environments managed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2C5F8A" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Terraform modules authored</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2C5F8A" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">99.5%</div>
+        <div class="stat-label">Avg. deployment uptime</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Skills & tools</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-block-title">Cloud</div>
+      <div class="skill-tags">
+        <span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">RDS</span>
+        <span class="tag">CloudWatch</span><span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">Lambda</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">CI/CD & Automation</div>
+      <div class="skill-tags">
+        <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span>
+        <span class="tag">Groovy DSL</span><span class="tag">Shell scripting</span><span class="tag">Webhooks</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span><span class="tag">Ansible</span>
+        <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Monitoring</div>
+      <div class="skill-tags">
+        <span class="tag">Prometheus</span><span class="tag">Grafana</span>
+        <span class="tag">ELK Stack</span><span class="tag">PagerDuty</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Source control & ops</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">GitOps</span>
+        <span class="tag">ArgoCD</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Bash</span>
+        <span class="tag">YAML</span><span class="tag">HCL</span><span class="tag">Groovy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card featured">
+      <div>
+        <div class="project-meta">Featured · CI/CD</div>
+        <div class="project-title">Zero-downtime Jenkins pipeline for microservices</div>
+        <p class="project-desc">Designed and implemented a multi-stage Jenkins pipeline for a microservices platform with automated testing, Docker image builds, blue-green deployments on AWS ECS, and Slack notifications on failure.</p>
+        <div class="pipeline-visual">
+          <span class="pipe-step">Git push</span>
+          <span class="pipe-arrow"> → </span>
+          <span class="pipe-step">Build</span>
+          <span class="pipe-arrow"> → </span>
+          <span class="pipe-step">Test</span>
+          <span class="pipe-arrow"> → </span>
+          <span class="pipe-step">Docker push</span>
+          <span class="pipe-arrow"> → </span>
+          <span class="pipe-step">Deploy ECS</span>
+          <span class="pipe-arrow"> → </span>
+          <span class="pipe-step">Smoke test</span>
+        </div>
+      </div>
+      <div>
+        <div class="project-meta">Impact</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:0.5rem;">
+          <div style="background:var(--accent-light);border-radius:6px;padding:0.9rem 1.1rem;">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--accent);">60%</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Reduction in deployment time</div>
+          </div>
+          <div style="background:var(--accent-light);border-radius:6px;padding:0.9rem 1.1rem;">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--accent);">0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Production outages post-launch</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+            <span class="tag">Jenkins</span><span class="tag">AWS ECS</span><span class="tag">Docker</span><span class="tag">Groovy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">Infrastructure as Code</div>
+      <div class="project-title">Modular Terraform for multi-env AWS</div>
+      <p class="project-desc">Built reusable Terraform modules for VPC, EC2, RDS, and IAM across dev, staging, and production environments. State managed via S3 + DynamoDB locking.</p>
+      <div class="skill-tags" style="margin-top:0.75rem;">
+        <span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">HCL</span><span class="tag">S3</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">Monitoring</div>
+      <div class="project-title">Observability stack with Prometheus & Grafana</div>
+      <p class="project-desc">Set up cluster-wide metrics collection with alerting rules and Grafana dashboards for app latency, error rate, and infra health across Kubernetes workloads.</p>
+      <div class="skill-tags" style="margin-top:0.75rem;">
+        <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Kubernetes</span><span class="tag">Helm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="timeline-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2023 – present</div>
+      <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-bar"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">DevOps Engineer</div>
+        <div class="timeline-company">Company Name · Pune, India</div>
+        <div class="timeline-desc">Owned CI/CD infrastructure for 8 microservices. Migrated legacy pipelines to Jenkins declarative syntax. Provisioned and maintained AWS environments using Terraform. Led on-call rotation and reduced MTTR by 35%.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2021 – 2023</div>
+      <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-bar"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Junior DevOps / Cloud Engineer</div>
+        <div class="timeline-company">Company Name · Pune, India</div>
+        <div class="timeline-desc">Supported cloud migration of on-prem services to AWS. Wrote Ansible playbooks for server configuration. Maintained Docker-based dev environments and contributed to monitoring setup.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2021</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">B.E. Computer Engineering</div>
+        <div class="timeline-company">University, Pune</div>
+        <div class="timeline-desc">Graduated with focus on distributed systems and cloud computing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Get in touch</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-lead">Open to new opportunities & collaborations.</div>
+      <p class="contact-sub">Whether you're hiring, building a DevOps team, or want to collaborate on infrastructure work — feel free to reach out.</p>
+      <a href="mailto:vedant.rane@email.com" class="btn btn-primary">Send a message</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:vedant.rane@email.com" class="contact-link">
+        <span>vedant.rane@email.com</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/vedantrane" target="_blank" class="contact-link">
+        <span>linkedin.com/in/vedantrane</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://github.com/vedantrane" target="_blank" class="contact-link">
+        <span>github.com/vedantrane</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a class="contact-link" style="cursor:default;">
+        <span>Pimpri-Chinchwad, Maharashtra</span>
+        <span>📍</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">Vedant Rane · DevOps Engineer</span>
+  <span class="footer-text">© 2025</span>
+</footer>
+
+</body>
+</html>
